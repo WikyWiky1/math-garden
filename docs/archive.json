@@ -1,5 +1,21 @@
 [
  {
+  "run": 115,
+  "generation": 805000,
+  "regime": "Ripple",
+  "feed": 0.018,
+  "kill": 0.051,
+  "lens": "Inversion",
+  "fold": 0,
+  "palette": "Toxic Sunset",
+  "seed": 1912036152,
+  "title": "Melting Jellyfish",
+  "file": "plate-00115.jpg",
+  "thumb": "plate-00115-t.jpg",
+  "date_long": "December 5, 2026",
+  "date_stamp": "2026-12-05 22:04 UTC"
+ },
+ {
   "run": 114,
   "generation": 798000,
   "regime": "Ripple",
@@ -1155,18 +1171,5 @@
   "thumb": "plate-00026-t.jpg",
   "date_long": "September 6, 2026",
   "date_stamp": "2026-09-06 14:08 UTC"
- },
- {
-  "run": 25,
-  "generation": 175000,
-  "regime": "Vesicle",
-  "feed": 0.03,
-  "kill": 0.062,
-  "palette": "Ultraviolet",
-  "title": "Ancient Choir",
-  "file": "plate-00025.jpg",
-  "thumb": "plate-00025-t.jpg",
-  "date_long": "September 5, 2026",
-  "date_stamp": "2026-09-05 13:51 UTC"
  }
 ]

@@ -3,158 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1014">
+<meta name="theme-color" content="#06030c">
 <meta http-equiv="refresh" content="21600">
-<title>Slow Lacuna - Math Garden</title>
+<title>Melting Jellyfish - Math Garden</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;800&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --wall:#0d1014; --wall-lit:#1c222a;
-    --brass:#b99a5e; --brass-dim:#7d6740;
-    --mat:#ded8cc; --mat-shadow:#a49b8b;
-    --frame:#191512;
-    --serif:"Cormorant Garamond",Georgia,serif;
-    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  }
+  @property --a {syntax:"<angle>"; inherits:false; initial-value:0deg}
   *{box-sizing:border-box}
   body{
-    margin:0; min-height:100vh; background:var(--wall); color:#8f8574;
-    font-family:var(--sans); -webkit-font-smoothing:antialiased;
-    padding:clamp(2rem,7vw,5rem) clamp(1rem,5vw,3rem) 4rem;
+    margin:0; min-height:100vh; background:#06030c; color:#ddd6ff; overflow-x:hidden;
+    font-family:"Space Mono",ui-monospace,monospace; -webkit-font-smoothing:antialiased;
+    padding:clamp(2rem,6vw,4.5rem) clamp(1rem,5vw,3rem) 4rem;
     display:flex; flex-direction:column; align-items:center;
   }
-  /* The spotlight */
-  body::before{
-    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:
-      radial-gradient(ellipse 78% 52% at 50% -6%, #232a34 0%, rgba(35,42,52,0) 68%),
-      radial-gradient(ellipse 42% 34% at 50% 26%, rgba(196,178,140,.13) 0%, rgba(196,178,140,0) 70%);
-    animation:breathe 19s ease-in-out infinite;
+  /* The artwork itself, blurred into the room's light */
+  .aura{
+    position:fixed; inset:-25%; z-index:0; pointer-events:none;
+    background:url("current.jpg?v=805000") center/cover;
+    filter:blur(90px) saturate(2) brightness(.5);
+    animation:aura 36s ease-in-out infinite alternate;
   }
-  @keyframes breathe{0%,100%{opacity:.86}50%{opacity:1}}
-  main{position:relative; z-index:1; width:100%; max-width:660px; text-align:center}
+  @keyframes aura{to{transform:rotate(30deg) scale(1.2); filter:blur(90px) saturate(2) brightness(.55) hue-rotate(140deg)}}
+  main{position:relative; z-index:1; width:100%; max-width:680px; text-align:center}
+  .eyebrow{font-size:.66rem; letter-spacing:.5em; text-transform:uppercase; color:#fff9; margin:0 0 2.2rem}
 
-  .eyebrow{
-    font-size:.62rem; letter-spacing:.34em; text-transform:uppercase;
-    color:var(--brass-dim); margin:0 0 2.4rem;
+  /* Spinning rainbow portal */
+  .portal{
+    position:relative; margin:0; padding:5px; border-radius:22px;
+    background:conic-gradient(from var(--a),#ff00c8,#ffe600,#00ffa2,#00b3ff,#8a00ff,#ff00c8);
+    animation:spin 7s linear infinite, rise 1.2s cubic-bezier(.16,.84,.34,1) both;
   }
+  .portal::before{
+    content:""; position:absolute; inset:-6px; border-radius:28px; z-index:-1;
+    background:inherit; filter:blur(28px); opacity:.85;
+  }
+  @keyframes spin{to{--a:360deg}}
+  @keyframes rise{from{opacity:0; transform:scale(.94) rotate(-2deg)}}
+  .plate{display:block; width:100%; height:auto; border-radius:18px; background:#000}
+  .portal:hover .plate{animation:trip 5s linear infinite}
+  @keyframes trip{to{filter:hue-rotate(360deg) saturate(1.3)}}
 
-  /* Frame stack: walnut frame -> mat -> bevel -> plate */
-  .frame{
-    background:linear-gradient(150deg,#241d17,#0f0c0a 55%,#1d1712);
-    padding:clamp(.5rem,1.6vw,.85rem); border-radius:2px;
-    box-shadow:
-      0 2px 3px rgba(0,0,0,.7),
-      0 26px 46px -12px rgba(0,0,0,.85),
-      0 60px 90px -30px rgba(0,0,0,.7),
-      inset 0 1px 0 rgba(190,160,110,.22);
-    animation:hang 1.1s cubic-bezier(.16,.84,.34,1) both;
+  h1{
+    font-family:Syne,system-ui,sans-serif; font-weight:800; line-height:1;
+    font-size:clamp(2.4rem,9vw,4.2rem); letter-spacing:-.02em; margin:2.6rem 0 .6rem;
+    background:linear-gradient(90deg,#ff00c8,#ffe600,#00ffa2,#00b3ff,#8a00ff,#ff00c8) 0 0/300% 100%;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:flow 9s linear infinite; filter:drop-shadow(0 0 18px #ff00c855);
   }
-  @keyframes hang{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
-  .mat{
-    background:linear-gradient(168deg,var(--mat),#c6bfb0);
-    padding:clamp(1.4rem,5.5vw,3rem);
-    box-shadow:inset 0 1px 2px rgba(255,255,255,.5);
+  @keyframes flow{to{background-position:300% 0}}
+  .sub{margin:0 0 2rem; font-size:.78rem; color:#fffa; letter-spacing:.06em}
+  .specs{display:flex; flex-wrap:wrap; gap:.55rem; justify-content:center; margin:0; padding:0; list-style:none}
+  .specs li{
+    padding:.5rem .85rem; border-radius:999px; font-size:.7rem;
+    background:#ffffff0f; border:1px solid #ffffff26; backdrop-filter:blur(8px);
   }
-  .bevel{
-    padding:2px;
-    background:linear-gradient(150deg,#fffdf7 0%,#efe9dc 42%,var(--mat-shadow) 100%);
-    box-shadow:0 0 0 1px rgba(120,110,95,.45), 0 6px 14px -4px rgba(0,0,0,.55);
-  }
-  .plate{display:block; width:100%; height:auto; background:#0b0d10}
+  .specs b{font-weight:400; color:#fff8; text-transform:uppercase; letter-spacing:.14em; margin-right:.45rem}
 
-  /* The plaque */
-  .plaque{
-    margin:2.5rem auto 0; max-width:29rem; padding:1.5rem 1.75rem 1.35rem;
-    background:linear-gradient(163deg,#2c2213,#191309 48%,#241b0f);
-    border-top:1px solid rgba(214,186,132,.30);
-    border-bottom:1px solid rgba(0,0,0,.6);
-    box-shadow:0 12px 26px -14px rgba(0,0,0,.9), inset 0 0 34px rgba(0,0,0,.45);
-  }
-  .plaque h1{
-    font-family:var(--serif); font-style:italic; font-weight:300;
-    font-size:clamp(1.9rem,6.2vw,2.7rem); line-height:1.08;
-    margin:0 0 .15rem; color:#e2c98f;
-    text-shadow:0 1px 0 rgba(0,0,0,.85), 0 -1px 0 rgba(226,201,143,.16);
-  }
-  .plaque .attrib{
-    font-family:var(--serif); font-size:1.02rem; color:var(--brass-dim);
-    margin:0 0 1.15rem;
-  }
-  .rule{height:1px; background:linear-gradient(90deg,transparent,rgba(201,171,110,.4),transparent); margin:0 0 1.15rem}
-  dl{
-    margin:0; display:grid; grid-template-columns:auto 1fr; gap:.42rem 1.1rem;
-    font-size:.72rem; text-align:left;
-  }
-  dt{letter-spacing:.16em; text-transform:uppercase; color:#6f5c39; white-space:nowrap}
-  dd{margin:0; color:#a9946c; font-variant-numeric:tabular-nums}
-
-  /* Earlier works */
-  .series{margin-top:5.5rem; width:100%}
+  .series{margin-top:5rem; width:100%}
   .series h2{
-    font-size:.62rem; letter-spacing:.32em; text-transform:uppercase;
-    color:var(--brass-dim); font-weight:400; margin:0 0 1.5rem;
+    font-family:Syne,sans-serif; font-weight:500; font-size:.7rem; letter-spacing:.42em;
+    text-transform:uppercase; color:#fff9; margin:0 0 1.4rem;
   }
-  .strip{
-    display:flex; gap:1rem; overflow-x:auto; padding-bottom:1rem;
-    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
-  }
-  .past{
-    flex:0 0 auto; width:118px; text-decoration:none; scroll-snap-align:start;
-    opacity:.55; transition:opacity .35s, transform .35s;
-  }
-  .past:hover,.past:focus-visible{opacity:1; transform:translateY(-3px)}
-  .past:focus-visible{outline:1px solid var(--brass); outline-offset:6px}
-  .past img{
-    width:100%; height:auto; display:block; border:3px solid #17120e;
-    box-shadow:0 8px 18px -8px rgba(0,0,0,.9);
-  }
-  .past span{
-    display:block; margin-top:.5rem; font-family:var(--serif); font-style:italic;
-    font-size:.82rem; color:#8e7a52;
-  }
-  footer{
-    margin-top:4rem; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase;
-    color:#4a4136; text-align:center; line-height:2;
-  }
+  .strip{display:flex; gap:1rem; overflow-x:auto; padding:.5rem .25rem 1rem; scroll-snap-type:x mandatory}
+  .past{flex:0 0 auto; width:120px; text-decoration:none; scroll-snap-align:start; transition:transform .4s}
+  .past img{width:100%; height:auto; display:block; border-radius:12px; box-shadow:0 0 0 1px #ffffff26, 0 10px 24px -10px #000}
+  .past:hover,.past:focus-visible{transform:translateY(-4px) rotate(-2deg)}
+  .past:hover img{animation:trip 3s linear infinite}
+  .past:focus-visible{outline:2px solid #00ffa2; outline-offset:6px; border-radius:12px}
+  .past span{display:block; margin-top:.5rem; font-size:.66rem; color:#fffa}
+  footer{margin-top:4rem; font-size:.6rem; letter-spacing:.24em; text-transform:uppercase; color:#fff6; line-height:2}
   @media (prefers-reduced-motion:reduce){
-    *{animation:none!important; transition:none!important}
+    *,.aura{animation:none!important; transition:none!important}
   }
 </style>
 </head>
 <body>
+<div class="aura" aria-hidden="true"></div>
 <main>
-  <p class="eyebrow">Math Garden &middot; Room I</p>
+  <p class="eyebrow">Math Garden &middot; Psychedelic Wing</p>
 
-  <figure class="frame" style="margin:0">
-    <div class="mat"><div class="bevel">
-      <img class="plate" src="current.jpg?v=798000"
-           alt="Slow Lacuna: a reaction-diffusion pattern in bone & ink tones"
-           width="1100" height="1100">
-    </div></div>
+  <figure class="portal">
+    <img class="plate" src="current.jpg?v=805000"
+         alt="Melting Jellyfish: a psychedelic inversion view of a reaction-diffusion culture"
+         width="1100" height="1100">
   </figure>
 
-  <div class="plaque">
-    <h1>Slow Lacuna</h1>
-    <p class="attrib">Gray&ndash;Scott process, December 5, 2026</p>
-    <div class="rule"></div>
-    <dl>
-      <dt>Medium</dt><dd>Reaction&ndash;diffusion on a 224&times;224 torus,<br>parameters graded across the field</dd>
-      <dt>Regime</dt><dd>Ripple</dd>
-      <dt>Feed / kill</dt><dd>0.0180 &plusmn;0.0035 &middot; 0.0510 &plusmn;0.0018</dd>
-      <dt>Palette</dt><dd>Bone & Ink</dd>
-      <dt>Generation</dt><dd>798,000 steps</dd>
-      <dt>Plate</dt><dd>No. 114</dd>
-    </dl>
-  </div>
+  <h1>Melting Jellyfish</h1>
+  <p class="sub">Plate No. 115 &middot; December 5, 2026</p>
+  <ul class="specs">
+    <li><b>Lens</b>Joukowski inversion</li>
+    <li><b>Palette</b>Toxic Sunset</li>
+    <li><b>Chemistry</b>Ripple</li>
+    <li><b>Generation</b>805,000</li>
+    <li><b>Seed</b>1912036152</li>
+  </ul>
 
-  <section class="series" aria-label="Earlier works"><h2>Earlier in this series</h2><div class="strip"><a class="past" href="archive/plate-00113.jpg" title="Distant Bloom - generation 791,000"><img loading="lazy" src="archive/plate-00113-t.jpg" alt="Distant Bloom"><span>Distant Bloom</span></a><a class="past" href="archive/plate-00112.jpg" title="First Ember - generation 784,000"><img loading="lazy" src="archive/plate-00112-t.jpg" alt="First Ember"><span>First Ember</span></a><a class="past" href="archive/plate-00111.jpg" title="Burning Garden - generation 777,000"><img loading="lazy" src="archive/plate-00111-t.jpg" alt="Burning Garden"><span>Burning Garden</span></a><a class="past" href="archive/plate-00110.jpg" title="Buried Foundry - generation 770,000"><img loading="lazy" src="archive/plate-00110-t.jpg" alt="Buried Foundry"><span>Buried Foundry</span></a><a class="past" href="archive/plate-00109.jpg" title="Restless Canticle - generation 763,000"><img loading="lazy" src="archive/plate-00109-t.jpg" alt="Restless Canticle"><span>Restless Canticle</span></a><a class="past" href="archive/plate-00108.jpg" title="Slow Meridian - generation 756,000"><img loading="lazy" src="archive/plate-00108-t.jpg" alt="Slow Meridian"><span>Slow Meridian</span></a><a class="past" href="archive/plate-00107.jpg" title="Late Garden - generation 749,000"><img loading="lazy" src="archive/plate-00107-t.jpg" alt="Late Garden"><span>Late Garden</span></a><a class="past" href="archive/plate-00106.jpg" title="Unfinished Garden - generation 742,000"><img loading="lazy" src="archive/plate-00106-t.jpg" alt="Unfinished Garden"><span>Unfinished Garden</span></a><a class="past" href="archive/plate-00105.jpg" title="Drowned Lacuna - generation 735,000"><img loading="lazy" src="archive/plate-00105-t.jpg" alt="Drowned Lacuna"><span>Drowned Lacuna</span></a><a class="past" href="archive/plate-00104.jpg" title="Distant Vesper - generation 728,000"><img loading="lazy" src="archive/plate-00104-t.jpg" alt="Distant Vesper"><span>Distant Vesper</span></a><a class="past" href="archive/plate-00103.jpg" title="Patient Meridian - generation 721,000"><img loading="lazy" src="archive/plate-00103-t.jpg" alt="Patient Meridian"><span>Patient Meridian</span></a><a class="past" href="archive/plate-00102.jpg" title="Quiet Garden - generation 714,000"><img loading="lazy" src="archive/plate-00102-t.jpg" alt="Quiet Garden"><span>Quiet Garden</span></a><a class="past" href="archive/plate-00101.jpg" title="Drowned Estuary - generation 707,000"><img loading="lazy" src="archive/plate-00101-t.jpg" alt="Drowned Estuary"><span>Drowned Estuary</span></a><a class="past" href="archive/plate-00100.jpg" title="Buried Bloom - generation 700,000"><img loading="lazy" src="archive/plate-00100-t.jpg" alt="Buried Bloom"><span>Buried Bloom</span></a><a class="past" href="archive/plate-00099.jpg" title="Distant Meridian - generation 693,000"><img loading="lazy" src="archive/plate-00099-t.jpg" alt="Distant Meridian"><span>Distant Meridian</span></a><a class="past" href="archive/plate-00098.jpg" title="Distant Foundry - generation 686,000"><img loading="lazy" src="archive/plate-00098-t.jpg" alt="Distant Foundry"><span>Distant Foundry</span></a><a class="past" href="archive/plate-00097.jpg" title="Silent Meridian - generation 679,000"><img loading="lazy" src="archive/plate-00097-t.jpg" alt="Silent Meridian"><span>Silent Meridian</span></a><a class="past" href="archive/plate-00096.jpg" title="Glass Meridian - generation 672,000"><img loading="lazy" src="archive/plate-00096-t.jpg" alt="Glass Meridian"><span>Glass Meridian</span></a><a class="past" href="archive/plate-00095.jpg" title="Iron Estuary - generation 665,000"><img loading="lazy" src="archive/plate-00095-t.jpg" alt="Iron Estuary"><span>Iron Estuary</span></a><a class="past" href="archive/plate-00094.jpg" title="Glass Aperture - generation 658,000"><img loading="lazy" src="archive/plate-00094-t.jpg" alt="Glass Aperture"><span>Glass Aperture</span></a><a class="past" href="archive/plate-00093.jpg" title="Waking Foundry - generation 651,000"><img loading="lazy" src="archive/plate-00093-t.jpg" alt="Waking Foundry"><span>Waking Foundry</span></a><a class="past" href="archive/plate-00092.jpg" title="Quiet Estuary - generation 644,000"><img loading="lazy" src="archive/plate-00092-t.jpg" alt="Quiet Estuary"><span>Quiet Estuary</span></a><a class="past" href="archive/plate-00091.jpg" title="Distant Choir - generation 637,000"><img loading="lazy" src="archive/plate-00091-t.jpg" alt="Distant Choir"><span>Distant Choir</span></a><a class="past" href="archive/plate-00090.jpg" title="Late Choir - generation 630,000"><img loading="lazy" src="archive/plate-00090-t.jpg" alt="Late Choir"><span>Late Choir</span></a><a class="past" href="archive/plate-00089.jpg" title="Hollow Ember - generation 623,000"><img loading="lazy" src="archive/plate-00089-t.jpg" alt="Hollow Ember"><span>Hollow Ember</span></a><a class="past" href="archive/plate-00088.jpg" title="Quiet Estuary - generation 616,000"><img loading="lazy" src="archive/plate-00088-t.jpg" alt="Quiet Estuary"><span>Quiet Estuary</span></a><a class="past" href="archive/plate-00087.jpg" title="Tidal Interval - generation 609,000"><img loading="lazy" src="archive/plate-00087-t.jpg" alt="Tidal Interval"><span>Tidal Interval</span></a><a class="past" href="archive/plate-00086.jpg" title="Ancient Cascade - generation 602,000"><img loading="lazy" src="archive/plate-00086-t.jpg" alt="Ancient Cascade"><span>Ancient Cascade</span></a><a class="past" href="archive/plate-00085.jpg" title="Ancient Foundry - generation 595,000"><img loading="lazy" src="archive/plate-00085-t.jpg" alt="Ancient Foundry"><span>Ancient Foundry</span></a><a class="past" href="archive/plate-00084.jpg" title="Folded Estuary - generation 588,000"><img loading="lazy" src="archive/plate-00084-t.jpg" alt="Folded Estuary"><span>Folded Estuary</span></a><a class="past" href="archive/plate-00083.jpg" title="Distant Lacuna - generation 581,000"><img loading="lazy" src="archive/plate-00083-t.jpg" alt="Distant Lacuna"><span>Distant Lacuna</span></a><a class="past" href="archive/plate-00082.jpg" title="Slow Meridian - generation 574,000"><img loading="lazy" src="archive/plate-00082-t.jpg" alt="Slow Meridian"><span>Slow Meridian</span></a><a class="past" href="archive/plate-00081.jpg" title="Buried Cascade - generation 567,000"><img loading="lazy" src="archive/plate-00081-t.jpg" alt="Buried Cascade"><span>Buried Cascade</span></a><a class="past" href="archive/plate-00080.jpg" title="Tidal Lacuna - generation 560,000"><img loading="lazy" src="archive/plate-00080-t.jpg" alt="Tidal Lacuna"><span>Tidal Lacuna</span></a><a class="past" href="archive/plate-00079.jpg" title="Quiet Choir - generation 553,000"><img loading="lazy" src="archive/plate-00079-t.jpg" alt="Quiet Choir"><span>Quiet Choir</span></a><a class="past" href="archive/plate-00078.jpg" title="Distant Solstice - generation 546,000"><img loading="lazy" src="archive/plate-00078-t.jpg" alt="Distant Solstice"><span>Distant Solstice</span></a><a class="past" href="archive/plate-00077.jpg" title="Slow Cascade - generation 539,000"><img loading="lazy" src="archive/plate-00077-t.jpg" alt="Slow Cascade"><span>Slow Cascade</span></a><a class="past" href="archive/plate-00076.jpg" title="Waking Alluvium - generation 532,000"><img loading="lazy" src="archive/plate-00076-t.jpg" alt="Waking Alluvium"><span>Waking Alluvium</span></a><a class="past" href="archive/plate-00075.jpg" title="Patient Reliquary - generation 525,000"><img loading="lazy" src="archive/plate-00075-t.jpg" alt="Patient Reliquary"><span>Patient Reliquary</span></a><a class="past" href="archive/plate-00074.jpg" title="Distant Meridian - generation 518,000"><img loading="lazy" src="archive/plate-00074-t.jpg" alt="Distant Meridian"><span>Distant Meridian</span></a><a class="past" href="archive/plate-00073.jpg" title="Patient Reliquary - generation 511,000"><img loading="lazy" src="archive/plate-00073-t.jpg" alt="Patient Reliquary"><span>Patient Reliquary</span></a><a class="past" href="archive/plate-00072.jpg" title="Slow Lacuna - generation 504,000"><img loading="lazy" src="archive/plate-00072-t.jpg" alt="Slow Lacuna"><span>Slow Lacuna</span></a><a class="past" href="archive/plate-00071.jpg" title="First Lacuna - generation 497,000"><img loading="lazy" src="archive/plate-00071-t.jpg" alt="First Lacuna"><span>First Lacuna</span></a><a class="past" href="archive/plate-00070.jpg" title="Restless Solstice - generation 490,000"><img loading="lazy" src="archive/plate-00070-t.jpg" alt="Restless Solstice"><span>Restless Solstice</span></a><a class="past" href="archive/plate-00069.jpg" title="Iron Ember - generation 483,000"><img loading="lazy" src="archive/plate-00069-t.jpg" alt="Iron Ember"><span>Iron Ember</span></a><a class="past" href="archive/plate-00068.jpg" title="Slow Solstice - generation 476,000"><img loading="lazy" src="archive/plate-00068-t.jpg" alt="Slow Solstice"><span>Slow Solstice</span></a><a class="past" href="archive/plate-00067.jpg" title="First Choir - generation 469,000"><img loading="lazy" src="archive/plate-00067-t.jpg" alt="First Choir"><span>First Choir</span></a><a class="past" href="archive/plate-00066.jpg" title="Burning Alluvium - generation 462,000"><img loading="lazy" src="archive/plate-00066-t.jpg" alt="Burning Alluvium"><span>Burning Alluvium</span></a><a class="past" href="archive/plate-00065.jpg" title="Buried Meridian - generation 455,000"><img loading="lazy" src="archive/plate-00065-t.jpg" alt="Buried Meridian"><span>Buried Meridian</span></a><a class="past" href="archive/plate-00064.jpg" title="Hollow Lacuna - generation 448,000"><img loading="lazy" src="archive/plate-00064-t.jpg" alt="Hollow Lacuna"><span>Hollow Lacuna</span></a><a class="past" href="archive/plate-00063.jpg" title="Burning Choir - generation 441,000"><img loading="lazy" src="archive/plate-00063-t.jpg" alt="Burning Choir"><span>Burning Choir</span></a><a class="past" href="archive/plate-00062.jpg" title="Folded Choir - generation 434,000"><img loading="lazy" src="archive/plate-00062-t.jpg" alt="Folded Choir"><span>Folded Choir</span></a><a class="past" href="archive/plate-00061.jpg" title="Patient Interval - generation 427,000"><img loading="lazy" src="archive/plate-00061-t.jpg" alt="Patient Interval"><span>Patient Interval</span></a><a class="past" href="archive/plate-00060.jpg" title="Unfinished Solstice - generation 420,000"><img loading="lazy" src="archive/plate-00060-t.jpg" alt="Unfinished Solstice"><span>Unfinished Solstice</span></a><a class="past" href="archive/plate-00059.jpg" title="Late Cynosure - generation 413,000"><img loading="lazy" src="archive/plate-00059-t.jpg" alt="Late Cynosure"><span>Late Cynosure</span></a><a class="past" href="archive/plate-00058.jpg" title="Unfinished Alluvium - generation 406,000"><img loading="lazy" src="archive/plate-00058-t.jpg" alt="Unfinished Alluvium"><span>Unfinished Alluvium</span></a><a class="past" href="archive/plate-00057.jpg" title="Buried Garden - generation 399,000"><img loading="lazy" src="archive/plate-00057-t.jpg" alt="Buried Garden"><span>Buried Garden</span></a><a class="past" href="archive/plate-00056.jpg" title="Late Foundry - generation 392,000"><img loading="lazy" src="archive/plate-00056-t.jpg" alt="Late Foundry"><span>Late Foundry</span></a><a class="past" href="archive/plate-00055.jpg" title="Waking Aquifer - generation 385,000"><img loading="lazy" src="archive/plate-00055-t.jpg" alt="Waking Aquifer"><span>Waking Aquifer</span></a><a class="past" href="archive/plate-00054.jpg" title="Patient Bloom - generation 378,000"><img loading="lazy" src="archive/plate-00054-t.jpg" alt="Patient Bloom"><span>Patient Bloom</span></a><a class="past" href="archive/plate-00053.jpg" title="Buried Aquifer - generation 371,000"><img loading="lazy" src="archive/plate-00053-t.jpg" alt="Buried Aquifer"><span>Buried Aquifer</span></a><a class="past" href="archive/plate-00052.jpg" title="Quiet Meridian - generation 364,000"><img loading="lazy" src="archive/plate-00052-t.jpg" alt="Quiet Meridian"><span>Quiet Meridian</span></a><a class="past" href="archive/plate-00051.jpg" title="Buried Meridian - generation 357,000"><img loading="lazy" src="archive/plate-00051-t.jpg" alt="Buried Meridian"><span>Buried Meridian</span></a><a class="past" href="archive/plate-00050.jpg" title="Slow Foundry - generation 350,000"><img loading="lazy" src="archive/plate-00050-t.jpg" alt="Slow Foundry"><span>Slow Foundry</span></a><a class="past" href="archive/plate-00049.jpg" title="Hollow Reliquary - generation 343,000"><img loading="lazy" src="archive/plate-00049-t.jpg" alt="Hollow Reliquary"><span>Hollow Reliquary</span></a><a class="past" href="archive/plate-00048.jpg" title="Distant Palimpsest - generation 336,000"><img loading="lazy" src="archive/plate-00048-t.jpg" alt="Distant Palimpsest"><span>Distant Palimpsest</span></a><a class="past" href="archive/plate-00047.jpg" title="Buried Solstice - generation 329,000"><img loading="lazy" src="archive/plate-00047-t.jpg" alt="Buried Solstice"><span>Buried Solstice</span></a><a class="past" href="archive/plate-00046.jpg" title="Waking Estuary - generation 322,000"><img loading="lazy" src="archive/plate-00046-t.jpg" alt="Waking Estuary"><span>Waking Estuary</span></a><a class="past" href="archive/plate-00045.jpg" title="Burning Ember - generation 315,000"><img loading="lazy" src="archive/plate-00045-t.jpg" alt="Burning Ember"><span>Burning Ember</span></a><a class="past" href="archive/plate-00044.jpg" title="Hollow Interval - generation 308,000"><img loading="lazy" src="archive/plate-00044-t.jpg" alt="Hollow Interval"><span>Hollow Interval</span></a><a class="past" href="archive/plate-00043.jpg" title="Folded Bloom - generation 301,000"><img loading="lazy" src="archive/plate-00043-t.jpg" alt="Folded Bloom"><span>Folded Bloom</span></a><a class="past" href="archive/plate-00042.jpg" title="Patient Interval - generation 294,000"><img loading="lazy" src="archive/plate-00042-t.jpg" alt="Patient Interval"><span>Patient Interval</span></a><a class="past" href="archive/plate-00041.jpg" title="Sacred Palimpsest - generation 287,000"><img loading="lazy" src="archive/plate-00041-t.jpg" alt="Sacred Palimpsest"><span>Sacred Palimpsest</span></a><a class="past" href="archive/plate-00040.jpg" title="Slow Estuary - generation 280,000"><img loading="lazy" src="archive/plate-00040-t.jpg" alt="Slow Estuary"><span>Slow Estuary</span></a><a class="past" href="archive/plate-00039.jpg" title="Waking Solstice - generation 273,000"><img loading="lazy" src="archive/plate-00039-t.jpg" alt="Waking Solstice"><span>Waking Solstice</span></a><a class="past" href="archive/plate-00038.jpg" title="Waking Meridian - generation 266,000"><img loading="lazy" src="archive/plate-00038-t.jpg" alt="Waking Meridian"><span>Waking Meridian</span></a><a class="past" href="archive/plate-00037.jpg" title="Patient Solstice - generation 259,000"><img loading="lazy" src="archive/plate-00037-t.jpg" alt="Patient Solstice"><span>Patient Solstice</span></a><a class="past" href="archive/plate-00036.jpg" title="Distant Bloom - generation 252,000"><img loading="lazy" src="archive/plate-00036-t.jpg" alt="Distant Bloom"><span>Distant Bloom</span></a><a class="past" href="archive/plate-00035.jpg" title="Silent Palimpsest - generation 245,000"><img loading="lazy" src="archive/plate-00035-t.jpg" alt="Silent Palimpsest"><span>Silent Palimpsest</span></a><a class="past" href="archive/plate-00034.jpg" title="Quiet Vesper - generation 238,000"><img loading="lazy" src="archive/plate-00034-t.jpg" alt="Quiet Vesper"><span>Quiet Vesper</span></a><a class="past" href="archive/plate-00033.jpg" title="Folded Canticle - generation 231,000"><img loading="lazy" src="archive/plate-00033-t.jpg" alt="Folded Canticle"><span>Folded Canticle</span></a><a class="past" href="archive/plate-00032.jpg" title="Tidal Aperture - generation 224,000"><img loading="lazy" src="archive/plate-00032-t.jpg" alt="Tidal Aperture"><span>Tidal Aperture</span></a><a class="past" href="archive/plate-00031.jpg" title="Ancient Choir - generation 217,000"><img loading="lazy" src="archive/plate-00031-t.jpg" alt="Ancient Choir"><span>Ancient Choir</span></a><a class="past" href="archive/plate-00030.jpg" title="Waking Meridian - generation 210,000"><img loading="lazy" src="archive/plate-00030-t.jpg" alt="Waking Meridian"><span>Waking Meridian</span></a><a class="past" href="archive/plate-00029.jpg" title="Quiet Cascade - generation 203,000"><img loading="lazy" src="archive/plate-00029-t.jpg" alt="Quiet Cascade"><span>Quiet Cascade</span></a><a class="past" href="archive/plate-00028.jpg" title="Glass Cascade - generation 196,000"><img loading="lazy" src="archive/plate-00028-t.jpg" alt="Glass Cascade"><span>Glass Cascade</span></a><a class="past" href="archive/plate-00027.jpg" title="Hollow Foundry - generation 189,000"><img loading="lazy" src="archive/plate-00027-t.jpg" alt="Hollow Foundry"><span>Hollow Foundry</span></a><a class="past" href="archive/plate-00026.jpg" title="Restless Choir - generation 182,000"><img loading="lazy" src="archive/plate-00026-t.jpg" alt="Restless Choir"><span>Restless Choir</span></a><a class="past" href="archive/plate-00025.jpg" title="Ancient Choir - generation 175,000"><img loading="lazy" src="archive/plate-00025-t.jpg" alt="Ancient Choir"><span>Ancient Choir</span></a></div></section>
+  <section class="series" aria-label="Earlier works"><h2>Previous trips</h2><div class="strip"><a class="past" href="archive/plate-00114.jpg" title="Slow Lacuna - generation 798,000"><img loading="lazy" src="archive/plate-00114-t.jpg" alt="Slow Lacuna"><span>Slow Lacuna</span></a><a class="past" href="archive/plate-00113.jpg" title="Distant Bloom - generation 791,000"><img loading="lazy" src="archive/plate-00113-t.jpg" alt="Distant Bloom"><span>Distant Bloom</span></a><a class="past" href="archive/plate-00112.jpg" title="First Ember - generation 784,000"><img loading="lazy" src="archive/plate-00112-t.jpg" alt="First Ember"><span>First Ember</span></a><a class="past" href="archive/plate-00111.jpg" title="Burning Garden - generation 777,000"><img loading="lazy" src="archive/plate-00111-t.jpg" alt="Burning Garden"><span>Burning Garden</span></a><a class="past" href="archive/plate-00110.jpg" title="Buried Foundry - generation 770,000"><img loading="lazy" src="archive/plate-00110-t.jpg" alt="Buried Foundry"><span>Buried Foundry</span></a><a class="past" href="archive/plate-00109.jpg" title="Restless Canticle - generation 763,000"><img loading="lazy" src="archive/plate-00109-t.jpg" alt="Restless Canticle"><span>Restless Canticle</span></a><a class="past" href="archive/plate-00108.jpg" title="Slow Meridian - generation 756,000"><img loading="lazy" src="archive/plate-00108-t.jpg" alt="Slow Meridian"><span>Slow Meridian</span></a><a class="past" href="archive/plate-00107.jpg" title="Late Garden - generation 749,000"><img loading="lazy" src="archive/plate-00107-t.jpg" alt="Late Garden"><span>Late Garden</span></a><a class="past" href="archive/plate-00106.jpg" title="Unfinished Garden - generation 742,000"><img loading="lazy" src="archive/plate-00106-t.jpg" alt="Unfinished Garden"><span>Unfinished Garden</span></a><a class="past" href="archive/plate-00105.jpg" title="Drowned Lacuna - generation 735,000"><img loading="lazy" src="archive/plate-00105-t.jpg" alt="Drowned Lacuna"><span>Drowned Lacuna</span></a><a class="past" href="archive/plate-00104.jpg" title="Distant Vesper - generation 728,000"><img loading="lazy" src="archive/plate-00104-t.jpg" alt="Distant Vesper"><span>Distant Vesper</span></a><a class="past" href="archive/plate-00103.jpg" title="Patient Meridian - generation 721,000"><img loading="lazy" src="archive/plate-00103-t.jpg" alt="Patient Meridian"><span>Patient Meridian</span></a><a class="past" href="archive/plate-00102.jpg" title="Quiet Garden - generation 714,000"><img loading="lazy" src="archive/plate-00102-t.jpg" alt="Quiet Garden"><span>Quiet Garden</span></a><a class="past" href="archive/plate-00101.jpg" title="Drowned Estuary - generation 707,000"><img loading="lazy" src="archive/plate-00101-t.jpg" alt="Drowned Estuary"><span>Drowned Estuary</span></a><a class="past" href="archive/plate-00100.jpg" title="Buried Bloom - generation 700,000"><img loading="lazy" src="archive/plate-00100-t.jpg" alt="Buried Bloom"><span>Buried Bloom</span></a><a class="past" href="archive/plate-00099.jpg" title="Distant Meridian - generation 693,000"><img loading="lazy" src="archive/plate-00099-t.jpg" alt="Distant Meridian"><span>Distant Meridian</span></a><a class="past" href="archive/plate-00098.jpg" title="Distant Foundry - generation 686,000"><img loading="lazy" src="archive/plate-00098-t.jpg" alt="Distant Foundry"><span>Distant Foundry</span></a><a class="past" href="archive/plate-00097.jpg" title="Silent Meridian - generation 679,000"><img loading="lazy" src="archive/plate-00097-t.jpg" alt="Silent Meridian"><span>Silent Meridian</span></a><a class="past" href="archive/plate-00096.jpg" title="Glass Meridian - generation 672,000"><img loading="lazy" src="archive/plate-00096-t.jpg" alt="Glass Meridian"><span>Glass Meridian</span></a><a class="past" href="archive/plate-00095.jpg" title="Iron Estuary - generation 665,000"><img loading="lazy" src="archive/plate-00095-t.jpg" alt="Iron Estuary"><span>Iron Estuary</span></a><a class="past" href="archive/plate-00094.jpg" title="Glass Aperture - generation 658,000"><img loading="lazy" src="archive/plate-00094-t.jpg" alt="Glass Aperture"><span>Glass Aperture</span></a><a class="past" href="archive/plate-00093.jpg" title="Waking Foundry - generation 651,000"><img loading="lazy" src="archive/plate-00093-t.jpg" alt="Waking Foundry"><span>Waking Foundry</span></a><a class="past" href="archive/plate-00092.jpg" title="Quiet Estuary - generation 644,000"><img loading="lazy" src="archive/plate-00092-t.jpg" alt="Quiet Estuary"><span>Quiet Estuary</span></a><a class="past" href="archive/plate-00091.jpg" title="Distant Choir - generation 637,000"><img loading="lazy" src="archive/plate-00091-t.jpg" alt="Distant Choir"><span>Distant Choir</span></a><a class="past" href="archive/plate-00090.jpg" title="Late Choir - generation 630,000"><img loading="lazy" src="archive/plate-00090-t.jpg" alt="Late Choir"><span>Late Choir</span></a><a class="past" href="archive/plate-00089.jpg" title="Hollow Ember - generation 623,000"><img loading="lazy" src="archive/plate-00089-t.jpg" alt="Hollow Ember"><span>Hollow Ember</span></a><a class="past" href="archive/plate-00088.jpg" title="Quiet Estuary - generation 616,000"><img loading="lazy" src="archive/plate-00088-t.jpg" alt="Quiet Estuary"><span>Quiet Estuary</span></a><a class="past" href="archive/plate-00087.jpg" title="Tidal Interval - generation 609,000"><img loading="lazy" src="archive/plate-00087-t.jpg" alt="Tidal Interval"><span>Tidal Interval</span></a><a class="past" href="archive/plate-00086.jpg" title="Ancient Cascade - generation 602,000"><img loading="lazy" src="archive/plate-00086-t.jpg" alt="Ancient Cascade"><span>Ancient Cascade</span></a><a class="past" href="archive/plate-00085.jpg" title="Ancient Foundry - generation 595,000"><img loading="lazy" src="archive/plate-00085-t.jpg" alt="Ancient Foundry"><span>Ancient Foundry</span></a><a class="past" href="archive/plate-00084.jpg" title="Folded Estuary - generation 588,000"><img loading="lazy" src="archive/plate-00084-t.jpg" alt="Folded Estuary"><span>Folded Estuary</span></a><a class="past" href="archive/plate-00083.jpg" title="Distant Lacuna - generation 581,000"><img loading="lazy" src="archive/plate-00083-t.jpg" alt="Distant Lacuna"><span>Distant Lacuna</span></a><a class="past" href="archive/plate-00082.jpg" title="Slow Meridian - generation 574,000"><img loading="lazy" src="archive/plate-00082-t.jpg" alt="Slow Meridian"><span>Slow Meridian</span></a><a class="past" href="archive/plate-00081.jpg" title="Buried Cascade - generation 567,000"><img loading="lazy" src="archive/plate-00081-t.jpg" alt="Buried Cascade"><span>Buried Cascade</span></a><a class="past" href="archive/plate-00080.jpg" title="Tidal Lacuna - generation 560,000"><img loading="lazy" src="archive/plate-00080-t.jpg" alt="Tidal Lacuna"><span>Tidal Lacuna</span></a><a class="past" href="archive/plate-00079.jpg" title="Quiet Choir - generation 553,000"><img loading="lazy" src="archive/plate-00079-t.jpg" alt="Quiet Choir"><span>Quiet Choir</span></a><a class="past" href="archive/plate-00078.jpg" title="Distant Solstice - generation 546,000"><img loading="lazy" src="archive/plate-00078-t.jpg" alt="Distant Solstice"><span>Distant Solstice</span></a><a class="past" href="archive/plate-00077.jpg" title="Slow Cascade - generation 539,000"><img loading="lazy" src="archive/plate-00077-t.jpg" alt="Slow Cascade"><span>Slow Cascade</span></a><a class="past" href="archive/plate-00076.jpg" title="Waking Alluvium - generation 532,000"><img loading="lazy" src="archive/plate-00076-t.jpg" alt="Waking Alluvium"><span>Waking Alluvium</span></a><a class="past" href="archive/plate-00075.jpg" title="Patient Reliquary - generation 525,000"><img loading="lazy" src="archive/plate-00075-t.jpg" alt="Patient Reliquary"><span>Patient Reliquary</span></a><a class="past" href="archive/plate-00074.jpg" title="Distant Meridian - generation 518,000"><img loading="lazy" src="archive/plate-00074-t.jpg" alt="Distant Meridian"><span>Distant Meridian</span></a><a class="past" href="archive/plate-00073.jpg" title="Patient Reliquary - generation 511,000"><img loading="lazy" src="archive/plate-00073-t.jpg" alt="Patient Reliquary"><span>Patient Reliquary</span></a><a class="past" href="archive/plate-00072.jpg" title="Slow Lacuna - generation 504,000"><img loading="lazy" src="archive/plate-00072-t.jpg" alt="Slow Lacuna"><span>Slow Lacuna</span></a><a class="past" href="archive/plate-00071.jpg" title="First Lacuna - generation 497,000"><img loading="lazy" src="archive/plate-00071-t.jpg" alt="First Lacuna"><span>First Lacuna</span></a><a class="past" href="archive/plate-00070.jpg" title="Restless Solstice - generation 490,000"><img loading="lazy" src="archive/plate-00070-t.jpg" alt="Restless Solstice"><span>Restless Solstice</span></a><a class="past" href="archive/plate-00069.jpg" title="Iron Ember - generation 483,000"><img loading="lazy" src="archive/plate-00069-t.jpg" alt="Iron Ember"><span>Iron Ember</span></a><a class="past" href="archive/plate-00068.jpg" title="Slow Solstice - generation 476,000"><img loading="lazy" src="archive/plate-00068-t.jpg" alt="Slow Solstice"><span>Slow Solstice</span></a><a class="past" href="archive/plate-00067.jpg" title="First Choir - generation 469,000"><img loading="lazy" src="archive/plate-00067-t.jpg" alt="First Choir"><span>First Choir</span></a><a class="past" href="archive/plate-00066.jpg" title="Burning Alluvium - generation 462,000"><img loading="lazy" src="archive/plate-00066-t.jpg" alt="Burning Alluvium"><span>Burning Alluvium</span></a><a class="past" href="archive/plate-00065.jpg" title="Buried Meridian - generation 455,000"><img loading="lazy" src="archive/plate-00065-t.jpg" alt="Buried Meridian"><span>Buried Meridian</span></a><a class="past" href="archive/plate-00064.jpg" title="Hollow Lacuna - generation 448,000"><img loading="lazy" src="archive/plate-00064-t.jpg" alt="Hollow Lacuna"><span>Hollow Lacuna</span></a><a class="past" href="archive/plate-00063.jpg" title="Burning Choir - generation 441,000"><img loading="lazy" src="archive/plate-00063-t.jpg" alt="Burning Choir"><span>Burning Choir</span></a><a class="past" href="archive/plate-00062.jpg" title="Folded Choir - generation 434,000"><img loading="lazy" src="archive/plate-00062-t.jpg" alt="Folded Choir"><span>Folded Choir</span></a><a class="past" href="archive/plate-00061.jpg" title="Patient Interval - generation 427,000"><img loading="lazy" src="archive/plate-00061-t.jpg" alt="Patient Interval"><span>Patient Interval</span></a><a class="past" href="archive/plate-00060.jpg" title="Unfinished Solstice - generation 420,000"><img loading="lazy" src="archive/plate-00060-t.jpg" alt="Unfinished Solstice"><span>Unfinished Solstice</span></a><a class="past" href="archive/plate-00059.jpg" title="Late Cynosure - generation 413,000"><img loading="lazy" src="archive/plate-00059-t.jpg" alt="Late Cynosure"><span>Late Cynosure</span></a><a class="past" href="archive/plate-00058.jpg" title="Unfinished Alluvium - generation 406,000"><img loading="lazy" src="archive/plate-00058-t.jpg" alt="Unfinished Alluvium"><span>Unfinished Alluvium</span></a><a class="past" href="archive/plate-00057.jpg" title="Buried Garden - generation 399,000"><img loading="lazy" src="archive/plate-00057-t.jpg" alt="Buried Garden"><span>Buried Garden</span></a><a class="past" href="archive/plate-00056.jpg" title="Late Foundry - generation 392,000"><img loading="lazy" src="archive/plate-00056-t.jpg" alt="Late Foundry"><span>Late Foundry</span></a><a class="past" href="archive/plate-00055.jpg" title="Waking Aquifer - generation 385,000"><img loading="lazy" src="archive/plate-00055-t.jpg" alt="Waking Aquifer"><span>Waking Aquifer</span></a><a class="past" href="archive/plate-00054.jpg" title="Patient Bloom - generation 378,000"><img loading="lazy" src="archive/plate-00054-t.jpg" alt="Patient Bloom"><span>Patient Bloom</span></a><a class="past" href="archive/plate-00053.jpg" title="Buried Aquifer - generation 371,000"><img loading="lazy" src="archive/plate-00053-t.jpg" alt="Buried Aquifer"><span>Buried Aquifer</span></a><a class="past" href="archive/plate-00052.jpg" title="Quiet Meridian - generation 364,000"><img loading="lazy" src="archive/plate-00052-t.jpg" alt="Quiet Meridian"><span>Quiet Meridian</span></a><a class="past" href="archive/plate-00051.jpg" title="Buried Meridian - generation 357,000"><img loading="lazy" src="archive/plate-00051-t.jpg" alt="Buried Meridian"><span>Buried Meridian</span></a><a class="past" href="archive/plate-00050.jpg" title="Slow Foundry - generation 350,000"><img loading="lazy" src="archive/plate-00050-t.jpg" alt="Slow Foundry"><span>Slow Foundry</span></a><a class="past" href="archive/plate-00049.jpg" title="Hollow Reliquary - generation 343,000"><img loading="lazy" src="archive/plate-00049-t.jpg" alt="Hollow Reliquary"><span>Hollow Reliquary</span></a><a class="past" href="archive/plate-00048.jpg" title="Distant Palimpsest - generation 336,000"><img loading="lazy" src="archive/plate-00048-t.jpg" alt="Distant Palimpsest"><span>Distant Palimpsest</span></a><a class="past" href="archive/plate-00047.jpg" title="Buried Solstice - generation 329,000"><img loading="lazy" src="archive/plate-00047-t.jpg" alt="Buried Solstice"><span>Buried Solstice</span></a><a class="past" href="archive/plate-00046.jpg" title="Waking Estuary - generation 322,000"><img loading="lazy" src="archive/plate-00046-t.jpg" alt="Waking Estuary"><span>Waking Estuary</span></a><a class="past" href="archive/plate-00045.jpg" title="Burning Ember - generation 315,000"><img loading="lazy" src="archive/plate-00045-t.jpg" alt="Burning Ember"><span>Burning Ember</span></a><a class="past" href="archive/plate-00044.jpg" title="Hollow Interval - generation 308,000"><img loading="lazy" src="archive/plate-00044-t.jpg" alt="Hollow Interval"><span>Hollow Interval</span></a><a class="past" href="archive/plate-00043.jpg" title="Folded Bloom - generation 301,000"><img loading="lazy" src="archive/plate-00043-t.jpg" alt="Folded Bloom"><span>Folded Bloom</span></a><a class="past" href="archive/plate-00042.jpg" title="Patient Interval - generation 294,000"><img loading="lazy" src="archive/plate-00042-t.jpg" alt="Patient Interval"><span>Patient Interval</span></a><a class="past" href="archive/plate-00041.jpg" title="Sacred Palimpsest - generation 287,000"><img loading="lazy" src="archive/plate-00041-t.jpg" alt="Sacred Palimpsest"><span>Sacred Palimpsest</span></a><a class="past" href="archive/plate-00040.jpg" title="Slow Estuary - generation 280,000"><img loading="lazy" src="archive/plate-00040-t.jpg" alt="Slow Estuary"><span>Slow Estuary</span></a><a class="past" href="archive/plate-00039.jpg" title="Waking Solstice - generation 273,000"><img loading="lazy" src="archive/plate-00039-t.jpg" alt="Waking Solstice"><span>Waking Solstice</span></a><a class="past" href="archive/plate-00038.jpg" title="Waking Meridian - generation 266,000"><img loading="lazy" src="archive/plate-00038-t.jpg" alt="Waking Meridian"><span>Waking Meridian</span></a><a class="past" href="archive/plate-00037.jpg" title="Patient Solstice - generation 259,000"><img loading="lazy" src="archive/plate-00037-t.jpg" alt="Patient Solstice"><span>Patient Solstice</span></a><a class="past" href="archive/plate-00036.jpg" title="Distant Bloom - generation 252,000"><img loading="lazy" src="archive/plate-00036-t.jpg" alt="Distant Bloom"><span>Distant Bloom</span></a><a class="past" href="archive/plate-00035.jpg" title="Silent Palimpsest - generation 245,000"><img loading="lazy" src="archive/plate-00035-t.jpg" alt="Silent Palimpsest"><span>Silent Palimpsest</span></a><a class="past" href="archive/plate-00034.jpg" title="Quiet Vesper - generation 238,000"><img loading="lazy" src="archive/plate-00034-t.jpg" alt="Quiet Vesper"><span>Quiet Vesper</span></a><a class="past" href="archive/plate-00033.jpg" title="Folded Canticle - generation 231,000"><img loading="lazy" src="archive/plate-00033-t.jpg" alt="Folded Canticle"><span>Folded Canticle</span></a><a class="past" href="archive/plate-00032.jpg" title="Tidal Aperture - generation 224,000"><img loading="lazy" src="archive/plate-00032-t.jpg" alt="Tidal Aperture"><span>Tidal Aperture</span></a><a class="past" href="archive/plate-00031.jpg" title="Ancient Choir - generation 217,000"><img loading="lazy" src="archive/plate-00031-t.jpg" alt="Ancient Choir"><span>Ancient Choir</span></a><a class="past" href="archive/plate-00030.jpg" title="Waking Meridian - generation 210,000"><img loading="lazy" src="archive/plate-00030-t.jpg" alt="Waking Meridian"><span>Waking Meridian</span></a><a class="past" href="archive/plate-00029.jpg" title="Quiet Cascade - generation 203,000"><img loading="lazy" src="archive/plate-00029-t.jpg" alt="Quiet Cascade"><span>Quiet Cascade</span></a><a class="past" href="archive/plate-00028.jpg" title="Glass Cascade - generation 196,000"><img loading="lazy" src="archive/plate-00028-t.jpg" alt="Glass Cascade"><span>Glass Cascade</span></a><a class="past" href="archive/plate-00027.jpg" title="Hollow Foundry - generation 189,000"><img loading="lazy" src="archive/plate-00027-t.jpg" alt="Hollow Foundry"><span>Hollow Foundry</span></a><a class="past" href="archive/plate-00026.jpg" title="Restless Choir - generation 182,000"><img loading="lazy" src="archive/plate-00026-t.jpg" alt="Restless Choir"><span>Restless Choir</span></a></div></section>
 
   <footer>
-    The pattern is never repainted &mdash; only continued<br>
-    Last visited 2026-12-05 19:14 UTC
+    The culture is never repainted &mdash; only seen differently<br>
+    Last trip 2026-12-05 22:04 UTC
   </footer>
 </main>
 </body>
