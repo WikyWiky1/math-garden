@@ -1,0 +1,24 @@
+{
+    // These show up in the Run and Debug panel (Ctrl+Shift+D). Pick one, press F5.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Preview 9 random trips",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_art.py",
+            "args": ["9"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Full test run (gallery page)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/test_art.py",
+            "args": ["full"],
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}
