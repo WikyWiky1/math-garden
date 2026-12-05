@@ -44,6 +44,7 @@ def full_run():
     shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(run_dir, "docs"))
     shutil.copy(os.path.join(ROOT, "state.npz"), run_dir)
     os.chdir(run_dir)
+    os.environ["FORCE"] = "1"      # skip the once-per-day guard when testing
     sim.main()
     page = os.path.join(run_dir, "docs", "index.html")
     print("Saved", page)

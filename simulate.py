@@ -23,6 +23,7 @@ import json
 import math
 import os
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import numpy as np
 from PIL import Image
@@ -51,6 +52,9 @@ DOCS = "docs"
 ARCHIVE_DIR = os.path.join(DOCS, "archive")
 STATE_FILE = "state.npz"
 MANIFEST_FILE = os.path.join(DOCS, "archive.json")
+
+LOCAL_TZ = ZoneInfo("America/Chicago")
+EARLIEST_LOCAL_HOUR = 2   # scheduled runs before 2am local time are skipped
 
 # ----------------------------------------------------------------------
 # Chemistry regimes (Pearson's map). One is drawn at random each run.
@@ -612,7 +616,33 @@ def build_page(current, works):
 # ----------------------------------------------------------------------
 # Main
 # ----------------------------------------------------------------------
+def already_ran_today():
+    """True if a plate already exists for today's Chicago date, or it is before 2am.
+
+    The workflow fires several times each night so a delayed or skipped run
+    gets picked up later; this keeps it to one plate per day. FORCE=1 skips it.
+    """
+    if os.environ.get("FORCE") == "1":
+        return False
+    now = datetime.now(LOCAL_TZ)
+    if now.hour < EARLIEST_LOCAL_HOUR:
+        print(f"Too early ({now:%H:%M} local); waiting for a later run.")
+        return True
+    try:
+        with open(MANIFEST_FILE) as f:
+            stamp = json.load(f)[0]["date_stamp"]          # "YYYY-MM-DD HH:MM UTC"
+        last = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC").replace(tzinfo=timezone.utc)
+    except (OSError, ValueError, KeyError, IndexError):
+        return False
+    if last.astimezone(LOCAL_TZ).date() == now.date():
+        print("Today's plate already exists; nothing to do.")
+        return True
+    return False
+
+
 def main():
+    if already_ran_today():
+        return
     os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
     # --- load or create state ---

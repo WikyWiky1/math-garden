@@ -2,7 +2,13 @@ name: Evolve Pattern
 
 on:
   schedule:
-    - cron: '17 11 * * *'   # 06:17 CT / 05:17 CDT, once a day
+    # Cron is always UTC. Target: a fresh plate around 2am Chicago, ready for
+    # the 5am Discord post. CDT 2am = 07:00 UTC, CST 2am = 08:00 UTC; the later
+    # times are catch-ups in case GitHub delays or skips a run. simulate.py
+    # makes at most one plate per Chicago day, so extra runs do nothing.
+    - cron: '7 7 * * *'
+    - cron: '7 8 * * *'
+    - cron: '37 9 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,9 +30,12 @@ jobs:
           python-version: '3.12'
 
       - name: Install dependencies
-        run: pip install numpy pillow
+        run: pip install numpy pillow tzdata
 
       - name: Run simulation
+        env:
+          # The manual "Run workflow" button always makes a new plate
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
         run: python simulate.py
 
       - name: Commit & push
