@@ -1,5 +1,18 @@
 [
  {
+  "run": 114,
+  "generation": 798000,
+  "regime": "Ripple",
+  "feed": 0.018,
+  "kill": 0.051,
+  "palette": "Bone & Ink",
+  "title": "Slow Lacuna",
+  "file": "plate-00114.jpg",
+  "thumb": "plate-00114-t.jpg",
+  "date_long": "December 5, 2026",
+  "date_stamp": "2026-12-05 19:14 UTC"
+ },
+ {
   "run": 113,
   "generation": 791000,
   "regime": "Ripple",
@@ -1155,18 +1168,5 @@
   "thumb": "plate-00025-t.jpg",
   "date_long": "September 5, 2026",
   "date_stamp": "2026-09-05 13:51 UTC"
- },
- {
-  "run": 24,
-  "generation": 168000,
-  "regime": "Vesicle",
-  "feed": 0.03,
-  "kill": 0.062,
-  "palette": "Bone & Ink",
-  "title": "Quiet Aquifer",
-  "file": "plate-00024.jpg",
-  "thumb": "plate-00024-t.jpg",
-  "date_long": "September 4, 2026",
-  "date_stamp": "2026-09-04 14:56 UTC"
  }
 ]
