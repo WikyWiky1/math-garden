@@ -1,5 +1,21 @@
 [
  {
+  "run": 116,
+  "generation": 812000,
+  "regime": "Fingerprint",
+  "feed": 0.03,
+  "kill": 0.056,
+  "lens": "Wormhole",
+  "fold": 9,
+  "palette": "Hologram",
+  "seed": 2592860846,
+  "title": "Cosmic Reactor",
+  "file": "plate-00116.jpg",
+  "thumb": "plate-00116-t.jpg",
+  "date_long": "December 6, 2026",
+  "date_stamp": "2026-12-06 16:20 UTC"
+ },
+ {
   "run": 115,
   "generation": 805000,
   "regime": "Ripple",
@@ -1158,18 +1174,5 @@
   "thumb": "plate-00027-t.jpg",
   "date_long": "September 7, 2026",
   "date_stamp": "2026-09-07 16:26 UTC"
- },
- {
-  "run": 26,
-  "generation": 182000,
-  "regime": "Vesicle",
-  "feed": 0.03,
-  "kill": 0.062,
-  "palette": "Glacier",
-  "title": "Restless Choir",
-  "file": "plate-00026.jpg",
-  "thumb": "plate-00026-t.jpg",
-  "date_long": "September 6, 2026",
-  "date_stamp": "2026-09-06 14:08 UTC"
  }
 ]
