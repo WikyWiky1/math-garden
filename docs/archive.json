@@ -1,5 +1,21 @@
 [
  {
+  "run": 118,
+  "generation": 826000,
+  "regime": "Fingerprint",
+  "feed": 0.03,
+  "kill": 0.056,
+  "lens": "Wormhole",
+  "fold": 7,
+  "palette": "Lysergic Bloom",
+  "seed": 1474099943,
+  "title": "Electric Signal",
+  "file": "plate-00118.jpg",
+  "thumb": "plate-00118-t.jpg",
+  "date_long": "December 8, 2026",
+  "date_stamp": "2026-12-08 19:28 UTC"
+ },
+ {
   "run": 117,
   "generation": 819000,
   "regime": "Labyrinth",
@@ -1164,18 +1180,5 @@
   "thumb": "plate-00029-t.jpg",
   "date_long": "September 9, 2026",
   "date_stamp": "2026-09-09 15:05 UTC"
- },
- {
-  "run": 28,
-  "generation": 196000,
-  "regime": "Pulse",
-  "feed": 0.025,
-  "kill": 0.06,
-  "palette": "Moss",
-  "title": "Glass Cascade",
-  "file": "plate-00028.jpg",
-  "thumb": "plate-00028-t.jpg",
-  "date_long": "September 8, 2026",
-  "date_stamp": "2026-09-08 15:05 UTC"
  }
 ]
