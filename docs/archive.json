@@ -1,5 +1,21 @@
 [
  {
+  "run": 120,
+  "generation": 840000,
+  "regime": "Labyrinth",
+  "feed": 0.029,
+  "kill": 0.057,
+  "lens": "Kaleidoscope",
+  "fold": 7,
+  "palette": "Lysergic Bloom",
+  "seed": 2930994004,
+  "title": "Dissolving Wormhole",
+  "file": "plate-00120.jpg",
+  "thumb": "plate-00120-t.jpg",
+  "date_long": "December 11, 2026",
+  "date_stamp": "2026-12-11 00:00 UTC"
+ },
+ {
   "run": 119,
   "generation": 833000,
   "regime": "Fingerprint",
@@ -1170,18 +1186,5 @@
   "thumb": "plate-00031-t.jpg",
   "date_long": "September 11, 2026",
   "date_stamp": "2026-09-11 14:59 UTC"
- },
- {
-  "run": 30,
-  "generation": 210000,
-  "regime": "Pulse",
-  "feed": 0.025,
-  "kill": 0.06,
-  "palette": "Verdigris",
-  "title": "Waking Meridian",
-  "file": "plate-00030.jpg",
-  "thumb": "plate-00030-t.jpg",
-  "date_long": "September 10, 2026",
-  "date_stamp": "2026-09-10 14:58 UTC"
  }
 ]
