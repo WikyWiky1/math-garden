@@ -1,5 +1,21 @@
 [
  {
+  "run": 121,
+  "generation": 847000,
+  "regime": "Turbulence",
+  "feed": 0.026,
+  "kill": 0.051,
+  "lens": "Vortex",
+  "fold": 0,
+  "palette": "Acid Rainbow",
+  "seed": 4270556549,
+  "title": "Ultraviolet Lotus",
+  "file": "plate-00121.jpg",
+  "thumb": "plate-00121-t.jpg",
+  "date_long": "December 12, 2026",
+  "date_stamp": "2026-12-12 00:25 UTC"
+ },
+ {
   "run": 120,
   "generation": 840000,
   "regime": "Labyrinth",
@@ -1173,18 +1189,5 @@
   "thumb": "plate-00032-t.jpg",
   "date_long": "September 12, 2026",
   "date_stamp": "2026-09-12 14:05 UTC"
- },
- {
-  "run": 31,
-  "generation": 217000,
-  "regime": "Pulse",
-  "feed": 0.025,
-  "kill": 0.06,
-  "palette": "Oxblood",
-  "title": "Ancient Choir",
-  "file": "plate-00031.jpg",
-  "thumb": "plate-00031-t.jpg",
-  "date_long": "September 11, 2026",
-  "date_stamp": "2026-09-11 14:59 UTC"
  }
 ]
