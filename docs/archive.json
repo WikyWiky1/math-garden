@@ -1,5 +1,21 @@
 [
  {
+  "run": 123,
+  "generation": 861000,
+  "regime": "Migration",
+  "feed": 0.014,
+  "kill": 0.045,
+  "lens": "Vortex",
+  "fold": 0,
+  "palette": "Candy Ultraviolet",
+  "seed": 987383740,
+  "title": "Lysergic Overture",
+  "file": "plate-00123.jpg",
+  "thumb": "plate-00123-t.jpg",
+  "date_long": "December 13, 2026",
+  "date_stamp": "2026-12-13 22:47 UTC"
+ },
+ {
   "run": 122,
   "generation": 854000,
   "regime": "Ripple",
@@ -1179,18 +1195,5 @@
   "thumb": "plate-00034-t.jpg",
   "date_long": "September 14, 2026",
   "date_stamp": "2026-09-14 16:57 UTC"
- },
- {
-  "run": 33,
-  "generation": 231000,
-  "regime": "Labyrinth",
-  "feed": 0.029,
-  "kill": 0.057,
-  "palette": "Aurum",
-  "title": "Folded Canticle",
-  "file": "plate-00033.jpg",
-  "thumb": "plate-00033-t.jpg",
-  "date_long": "September 13, 2026",
-  "date_stamp": "2026-09-13 14:55 UTC"
  }
 ]
