@@ -1,5 +1,21 @@
 [
  {
+  "run": 124,
+  "generation": 868000,
+  "regime": "Migration",
+  "feed": 0.014,
+  "kill": 0.045,
+  "lens": "Bloom",
+  "fold": 10,
+  "palette": "Infrared Dream",
+  "seed": 629529991,
+  "title": "Dissolving Overture",
+  "file": "plate-00124.jpg",
+  "thumb": "plate-00124-t.jpg",
+  "date_long": "December 15, 2026",
+  "date_stamp": "2026-12-15 03:31 UTC"
+ },
+ {
   "run": 123,
   "generation": 861000,
   "regime": "Migration",
@@ -1182,18 +1198,5 @@
   "thumb": "plate-00035-t.jpg",
   "date_long": "September 15, 2026",
   "date_stamp": "2026-09-15 15:33 UTC"
- },
- {
-  "run": 34,
-  "generation": 238000,
-  "regime": "Labyrinth",
-  "feed": 0.029,
-  "kill": 0.057,
-  "palette": "Bone & Ink",
-  "title": "Quiet Vesper",
-  "file": "plate-00034.jpg",
-  "thumb": "plate-00034-t.jpg",
-  "date_long": "September 14, 2026",
-  "date_stamp": "2026-09-14 16:57 UTC"
  }
 ]
