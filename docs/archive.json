@@ -1,5 +1,21 @@
 [
  {
+  "run": 126,
+  "generation": 882000,
+  "regime": "Vesicle",
+  "feed": 0.03,
+  "kill": 0.062,
+  "lens": "Wormhole",
+  "fold": 9,
+  "palette": "Vaporwave",
+  "seed": 3748417293,
+  "title": "Infinite Serpent",
+  "file": "plate-00126.jpg",
+  "thumb": "plate-00126-t.jpg",
+  "date_long": "December 16, 2026",
+  "date_stamp": "2026-12-16 17:54 UTC"
+ },
+ {
   "run": 125,
   "generation": 875000,
   "regime": "Migration",
@@ -1188,18 +1204,5 @@
   "thumb": "plate-00037-t.jpg",
   "date_long": "September 17, 2026",
   "date_stamp": "2026-09-17 15:32 UTC"
- },
- {
-  "run": 36,
-  "generation": 252000,
-  "regime": "Perforation",
-  "feed": 0.039,
-  "kill": 0.058,
-  "palette": "Glacier",
-  "title": "Distant Bloom",
-  "file": "plate-00036.jpg",
-  "thumb": "plate-00036-t.jpg",
-  "date_long": "September 16, 2026",
-  "date_stamp": "2026-09-16 15:25 UTC"
  }
 ]
