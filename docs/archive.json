@@ -1,5 +1,21 @@
 [
  {
+  "run": 127,
+  "generation": 889000,
+  "regime": "Ripple",
+  "feed": 0.018,
+  "kill": 0.051,
+  "lens": "Bloom",
+  "fold": 5,
+  "palette": "Toxic Sunset",
+  "seed": 3388933261,
+  "title": "Breathing Vortex",
+  "file": "plate-00127.jpg",
+  "thumb": "plate-00127-t.jpg",
+  "date_long": "December 17, 2026",
+  "date_stamp": "2026-12-17 14:15 UTC"
+ },
+ {
   "run": 126,
   "generation": 882000,
   "regime": "Vesicle",
@@ -1191,18 +1207,5 @@
   "thumb": "plate-00038-t.jpg",
   "date_long": "September 18, 2026",
   "date_stamp": "2026-09-18 14:58 UTC"
- },
- {
-  "run": 37,
-  "generation": 259000,
-  "regime": "Perforation",
-  "feed": 0.039,
-  "kill": 0.058,
-  "palette": "Ember",
-  "title": "Patient Solstice",
-  "file": "plate-00037.jpg",
-  "thumb": "plate-00037-t.jpg",
-  "date_long": "September 17, 2026",
-  "date_stamp": "2026-09-17 15:32 UTC"
  }
 ]
