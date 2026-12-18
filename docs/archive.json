@@ -1,5 +1,21 @@
 [
  {
+  "run": 128,
+  "generation": 896000,
+  "regime": "Labyrinth",
+  "feed": 0.029,
+  "kill": 0.057,
+  "lens": "Wormhole",
+  "fold": 7,
+  "palette": "Lysergic Bloom",
+  "seed": 3723879265,
+  "title": "Radiant Labyrinth",
+  "file": "plate-00128.jpg",
+  "thumb": "plate-00128-t.jpg",
+  "date_long": "December 18, 2026",
+  "date_stamp": "2026-12-18 14:54 UTC"
+ },
+ {
   "run": 127,
   "generation": 889000,
   "regime": "Ripple",
@@ -1194,18 +1210,5 @@
   "thumb": "plate-00039-t.jpg",
   "date_long": "September 19, 2026",
   "date_stamp": "2026-09-19 14:23 UTC"
- },
- {
-  "run": 38,
-  "generation": 266000,
-  "regime": "Perforation",
-  "feed": 0.039,
-  "kill": 0.058,
-  "palette": "Moss",
-  "title": "Waking Meridian",
-  "file": "plate-00038.jpg",
-  "thumb": "plate-00038-t.jpg",
-  "date_long": "September 18, 2026",
-  "date_stamp": "2026-09-18 14:58 UTC"
  }
 ]
