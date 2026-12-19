@@ -1,5 +1,21 @@
 [
  {
+  "run": 129,
+  "generation": 903000,
+  "regime": "Pulse",
+  "feed": 0.025,
+  "kill": 0.06,
+  "lens": "Bloom",
+  "fold": 0,
+  "palette": "Infrared Dream",
+  "seed": 708069213,
+  "title": "Spiralling Eye",
+  "file": "plate-00129.jpg",
+  "thumb": "plate-00129-t.jpg",
+  "date_long": "December 19, 2026",
+  "date_stamp": "2026-12-19 14:01 UTC"
+ },
+ {
   "run": 128,
   "generation": 896000,
   "regime": "Labyrinth",
@@ -1197,18 +1213,5 @@
   "thumb": "plate-00040-t.jpg",
   "date_long": "September 20, 2026",
   "date_stamp": "2026-09-20 14:41 UTC"
- },
- {
-  "run": 39,
-  "generation": 273000,
-  "regime": "Perforation",
-  "feed": 0.039,
-  "kill": 0.058,
-  "palette": "Nocturne",
-  "title": "Waking Solstice",
-  "file": "plate-00039.jpg",
-  "thumb": "plate-00039-t.jpg",
-  "date_long": "September 19, 2026",
-  "date_stamp": "2026-09-19 14:23 UTC"
  }
 ]
