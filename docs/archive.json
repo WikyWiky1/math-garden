@@ -1,5 +1,21 @@
 [
  {
+  "run": 130,
+  "generation": 910000,
+  "regime": "Labyrinth",
+  "feed": 0.029,
+  "kill": 0.057,
+  "lens": "Inversion",
+  "fold": 0,
+  "palette": "Mercury Glitch",
+  "seed": 1539058918,
+  "title": "Astral Choir",
+  "file": "plate-00130.jpg",
+  "thumb": "plate-00130-t.jpg",
+  "date_long": "December 20, 2026",
+  "date_stamp": "2026-12-20 13:13 UTC"
+ },
+ {
   "run": 129,
   "generation": 903000,
   "regime": "Pulse",
@@ -1200,18 +1216,5 @@
   "thumb": "plate-00041-t.jpg",
   "date_long": "September 21, 2026",
   "date_stamp": "2026-09-21 17:01 UTC"
- },
- {
-  "run": 40,
-  "generation": 280000,
-  "regime": "Turbulence",
-  "feed": 0.026,
-  "kill": 0.051,
-  "palette": "Verdigris",
-  "title": "Slow Estuary",
-  "file": "plate-00040.jpg",
-  "thumb": "plate-00040-t.jpg",
-  "date_long": "September 20, 2026",
-  "date_stamp": "2026-09-20 14:41 UTC"
  }
 ]
