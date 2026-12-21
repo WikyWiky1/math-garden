@@ -1,5 +1,21 @@
 [
  {
+  "run": 131,
+  "generation": 917000,
+  "regime": "Migration",
+  "feed": 0.014,
+  "kill": 0.045,
+  "lens": "Kaleidoscope",
+  "fold": 8,
+  "palette": "Acid Rainbow",
+  "seed": 137521474,
+  "title": "Holographic Cathedral",
+  "file": "plate-00131.jpg",
+  "thumb": "plate-00131-t.jpg",
+  "date_long": "December 21, 2026",
+  "date_stamp": "2026-12-21 17:50 UTC"
+ },
+ {
   "run": 130,
   "generation": 910000,
   "regime": "Labyrinth",
@@ -1203,18 +1219,5 @@
   "thumb": "plate-00042-t.jpg",
   "date_long": "September 22, 2026",
   "date_stamp": "2026-09-22 15:30 UTC"
- },
- {
-  "run": 41,
-  "generation": 287000,
-  "regime": "Turbulence",
-  "feed": 0.026,
-  "kill": 0.051,
-  "palette": "Oxblood",
-  "title": "Sacred Palimpsest",
-  "file": "plate-00041.jpg",
-  "thumb": "plate-00041-t.jpg",
-  "date_long": "September 21, 2026",
-  "date_stamp": "2026-09-21 17:01 UTC"
  }
 ]
