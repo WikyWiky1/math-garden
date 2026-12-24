@@ -1,5 +1,21 @@
 [
  {
+  "run": 134,
+  "generation": 938000,
+  "regime": "Labyrinth",
+  "feed": 0.029,
+  "kill": 0.057,
+  "lens": "Kaleidoscope",
+  "fold": 10,
+  "palette": "Electric Koi",
+  "seed": 1188664809,
+  "title": "Prismatic Jellyfish",
+  "file": "plate-00134.jpg",
+  "thumb": "plate-00134-t.jpg",
+  "date_long": "December 24, 2026",
+  "date_stamp": "2026-12-24 14:48 UTC"
+ },
+ {
   "run": 133,
   "generation": 931000,
   "regime": "Perforation",
@@ -1212,18 +1228,5 @@
   "thumb": "plate-00045-t.jpg",
   "date_long": "September 25, 2026",
   "date_stamp": "2026-09-25 15:48 UTC"
- },
- {
-  "run": 44,
-  "generation": 308000,
-  "regime": "Fingerprint",
-  "feed": 0.03,
-  "kill": 0.056,
-  "palette": "Bone & Ink",
-  "title": "Hollow Interval",
-  "file": "plate-00044.jpg",
-  "thumb": "plate-00044-t.jpg",
-  "date_long": "September 24, 2026",
-  "date_stamp": "2026-09-24 15:48 UTC"
  }
 ]
