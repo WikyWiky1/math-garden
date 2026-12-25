@@ -1,5 +1,21 @@
 [
  {
+  "run": 135,
+  "generation": 945000,
+  "regime": "Pulse",
+  "feed": 0.025,
+  "kill": 0.06,
+  "lens": "Vortex",
+  "fold": 8,
+  "palette": "Toxic Sunset",
+  "seed": 4126269079,
+  "title": "Cosmic Reactor",
+  "file": "plate-00135.jpg",
+  "thumb": "plate-00135-t.jpg",
+  "date_long": "December 25, 2026",
+  "date_stamp": "2026-12-25 14:42 UTC"
+ },
+ {
   "run": 134,
   "generation": 938000,
   "regime": "Labyrinth",
@@ -1215,18 +1231,5 @@
   "thumb": "plate-00046-t.jpg",
   "date_long": "September 26, 2026",
   "date_stamp": "2026-09-26 14:58 UTC"
- },
- {
-  "run": 45,
-  "generation": 315000,
-  "regime": "Fingerprint",
-  "feed": 0.03,
-  "kill": 0.056,
-  "palette": "Ultraviolet",
-  "title": "Burning Ember",
-  "file": "plate-00045.jpg",
-  "thumb": "plate-00045-t.jpg",
-  "date_long": "September 25, 2026",
-  "date_stamp": "2026-09-25 15:48 UTC"
  }
 ]
