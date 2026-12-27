@@ -1,5 +1,21 @@
 [
  {
+  "run": 137,
+  "generation": 959000,
+  "regime": "Labyrinth",
+  "feed": 0.029,
+  "kill": 0.057,
+  "lens": "Wormhole",
+  "fold": 7,
+  "palette": "Vaporwave",
+  "seed": 3745937786,
+  "title": "Liquid Hologram",
+  "file": "plate-00137.jpg",
+  "thumb": "plate-00137-t.jpg",
+  "date_long": "December 27, 2026",
+  "date_stamp": "2026-12-27 14:28 UTC"
+ },
+ {
   "run": 136,
   "generation": 952000,
   "regime": "Turbulence",
@@ -1221,18 +1237,5 @@
   "thumb": "plate-00048-t.jpg",
   "date_long": "September 28, 2026",
   "date_stamp": "2026-09-28 18:35 UTC"
- },
- {
-  "run": 47,
-  "generation": 329000,
-  "regime": "Fingerprint",
-  "feed": 0.03,
-  "kill": 0.056,
-  "palette": "Ember",
-  "title": "Buried Solstice",
-  "file": "plate-00047.jpg",
-  "thumb": "plate-00047-t.jpg",
-  "date_long": "September 27, 2026",
-  "date_stamp": "2026-09-27 15:38 UTC"
  }
 ]
