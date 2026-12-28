@@ -1,5 +1,21 @@
 [
  {
+  "run": 138,
+  "generation": 966000,
+  "regime": "Turbulence",
+  "feed": 0.026,
+  "kill": 0.051,
+  "lens": "Bloom",
+  "fold": 0,
+  "palette": "Mercury Glitch",
+  "seed": 3583986839,
+  "title": "Cosmic Mandala",
+  "file": "plate-00138.jpg",
+  "thumb": "plate-00138-t.jpg",
+  "date_long": "December 28, 2026",
+  "date_stamp": "2026-12-28 17:41 UTC"
+ },
+ {
   "run": 137,
   "generation": 959000,
   "regime": "Labyrinth",
@@ -1224,18 +1240,5 @@
   "thumb": "plate-00049-t.jpg",
   "date_long": "September 29, 2026",
   "date_stamp": "2026-09-29 16:53 UTC"
- },
- {
-  "run": 48,
-  "generation": 336000,
-  "regime": "Ripple",
-  "feed": 0.018,
-  "kill": 0.051,
-  "palette": "Moss",
-  "title": "Distant Palimpsest",
-  "file": "plate-00048.jpg",
-  "thumb": "plate-00048-t.jpg",
-  "date_long": "September 28, 2026",
-  "date_stamp": "2026-09-28 18:35 UTC"
  }
 ]
