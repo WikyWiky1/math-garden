@@ -1,5 +1,21 @@
 [
  {
+  "run": 139,
+  "generation": 973000,
+  "regime": "Perforation",
+  "feed": 0.039,
+  "kill": 0.058,
+  "lens": "Inversion",
+  "fold": 0,
+  "palette": "Electric Koi",
+  "seed": 3867436762,
+  "title": "Neon Bloom",
+  "file": "plate-00139.jpg",
+  "thumb": "plate-00139-t.jpg",
+  "date_long": "December 29, 2026",
+  "date_stamp": "2026-12-29 15:44 UTC"
+ },
+ {
   "run": 138,
   "generation": 966000,
   "regime": "Turbulence",
@@ -1227,18 +1243,5 @@
   "thumb": "plate-00050-t.jpg",
   "date_long": "September 30, 2026",
   "date_stamp": "2026-09-30 16:48 UTC"
- },
- {
-  "run": 49,
-  "generation": 343000,
-  "regime": "Ripple",
-  "feed": 0.018,
-  "kill": 0.051,
-  "palette": "Nocturne",
-  "title": "Hollow Reliquary",
-  "file": "plate-00049.jpg",
-  "thumb": "plate-00049-t.jpg",
-  "date_long": "September 29, 2026",
-  "date_stamp": "2026-09-29 16:53 UTC"
  }
 ]
