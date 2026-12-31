@@ -1,5 +1,21 @@
 [
  {
+  "run": 141,
+  "generation": 987000,
+  "regime": "Fingerprint",
+  "feed": 0.03,
+  "kill": 0.056,
+  "lens": "Vortex",
+  "fold": 9,
+  "palette": "Candy Ultraviolet",
+  "seed": 2187958345,
+  "title": "Inside-Out Cathedral",
+  "file": "plate-00141.jpg",
+  "thumb": "plate-00141-t.jpg",
+  "date_long": "December 31, 2026",
+  "date_stamp": "2026-12-31 15:14 UTC"
+ },
+ {
   "run": 140,
   "generation": 980000,
   "regime": "Pulse",
@@ -1233,18 +1249,5 @@
   "thumb": "plate-00052-t.jpg",
   "date_long": "October 2, 2026",
   "date_stamp": "2026-10-02 16:37 UTC"
- },
- {
-  "run": 51,
-  "generation": 357000,
-  "regime": "Ripple",
-  "feed": 0.018,
-  "kill": 0.051,
-  "palette": "Oxblood",
-  "title": "Buried Meridian",
-  "file": "plate-00051.jpg",
-  "thumb": "plate-00051-t.jpg",
-  "date_long": "October 1, 2026",
-  "date_stamp": "2026-10-01 17:21 UTC"
  }
 ]
