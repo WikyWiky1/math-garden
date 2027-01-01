@@ -1,5 +1,21 @@
 [
  {
+  "run": 142,
+  "generation": 994000,
+  "regime": "Turbulence",
+  "feed": 0.026,
+  "kill": 0.051,
+  "lens": "Lattice",
+  "fold": 0,
+  "palette": "Deep Sea Rave",
+  "seed": 160321328,
+  "title": "Sixth Hologram",
+  "file": "plate-00142.jpg",
+  "thumb": "plate-00142-t.jpg",
+  "date_long": "January 1, 2027",
+  "date_stamp": "2027-01-01 15:46 UTC"
+ },
+ {
   "run": 141,
   "generation": 987000,
   "regime": "Fingerprint",
@@ -1236,18 +1252,5 @@
   "thumb": "plate-00053-t.jpg",
   "date_long": "October 3, 2026",
   "date_stamp": "2026-10-03 15:08 UTC"
- },
- {
-  "run": 52,
-  "generation": 364000,
-  "regime": "Migration",
-  "feed": 0.014,
-  "kill": 0.045,
-  "palette": "Ultramarine",
-  "title": "Quiet Meridian",
-  "file": "plate-00052.jpg",
-  "thumb": "plate-00052-t.jpg",
-  "date_long": "October 2, 2026",
-  "date_stamp": "2026-10-02 16:37 UTC"
  }
 ]
